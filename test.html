@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta charset="UTF-8" />
+		<title>Web Test - HTML & CSS</title>
+		<style>
+			:root {
+				--ink: #1b1b1f;
+				--paper: #faf7f0;
+				--line: #1b1b1f;
+				--accent: #e0552b;
+				--accent-soft: #fbe3d6;
+				--ok: #1f7a4c;
+				--bad: #c0392b;
+				--muted: #6b6a66;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--paper);
+				color: var(--ink);
+				font-family: "Tahoma", "Segoe UI", sans-serif;
+				line-height: 1.6;
+				padding: 24px 16px 80px;
+			}
+			.wrap {
+				max-width: 780px;
+				margin: 0 auto;
+			}
+			header {
+				border-bottom: 3px solid var(--ink);
+				padding-bottom: 16px;
+				margin-bottom: 24px;
+			}
+			h1 {
+				font-size: 1.7rem;
+				margin: 0 0 6px;
+				letter-spacing: 0.5px;
+			}
+			.sub {
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+			.tag {
+				display: inline-block;
+				background: var(--ink);
+				color: var(--paper);
+				font-size: 0.75rem;
+				padding: 3px 10px;
+				border-radius: 3px;
+				margin-left: 6px;
+			}
+			.progress-bar {
+				position: sticky;
+				top: 0;
+				background: var(--paper);
+				padding: 10px 0;
+				z-index: 10;
+				border-bottom: 1px solid #d8d4c8;
+				margin-bottom: 20px;
+			}
+			.progress-track {
+				height: 8px;
+				background: #e9e5d8;
+				border-radius: 4px;
+				overflow: hidden;
+			}
+			.progress-fill {
+				height: 100%;
+				background: var(--accent);
+				width: 0%;
+				transition: width 0.25s ease;
+			}
+			.progress-text {
+				font-size: 0.8rem;
+				color: var(--muted);
+				margin-top: 6px;
+			}
+
+			.q-card {
+				background: #fff;
+				border: 1px solid #e3dfd2;
+				border-right: 4px solid var(--ink);
+				border-radius: 6px;
+				padding: 18px 20px;
+				margin-bottom: 14px;
+			}
+			.q-card.html-q {
+				border-right-color: var(--accent);
+			}
+			.q-card.css-q {
+				border-right-color: #2f5fa3;
+			}
+			.q-num {
+				font-size: 0.75rem;
+				color: var(--muted);
+				margin-bottom: 4px;
+			}
+			.q-text {
+				font-weight: 600;
+				margin-bottom: 12px;
+				font-size: 1.02rem;
+			}
+			.q-text code {
+				background: var(--accent-soft);
+				padding: 2px 6px;
+				border-radius: 3px;
+				font-family: Consolas, monospace;
+				direction: ltr;
+				display: inline-block;
+			}
+			.options {
+				display: grid;
+				gap: 8px;
+			}
+			.opt {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				border: 1px solid #d8d4c8;
+				border-radius: 5px;
+				padding: 9px 12px;
+				cursor: pointer;
+				transition: 0.15s;
+				background: #fff;
+			}
+			.opt:hover {
+				border-color: var(--accent);
+			}
+			.opt.selected {
+				border-color: var(--ink);
+				background: #f3f1e9;
+				font-weight: 600;
+			}
+			.opt input {
+				accent-color: var(--accent);
+			}
+			.opt code {
+				direction: ltr;
+				display: inline-block;
+				font-family: Consolas, monospace;
+			}
+
+			.submit-bar {
+				text-align: center;
+				margin-top: 28px;
+			}
+			button#submitBtn {
+				background: var(--ink);
+				color: var(--paper);
+				border: none;
+				padding: 14px 40px;
+				font-size: 1rem;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: 700;
+			}
+			button#submitBtn:hover {
+				background: var(--accent);
+			}
+			button#submitBtn:disabled {
+				opacity: 0.4;
+				cursor: not-allowed;
+			}
+
+			#resultScreen {
+				display: none;
+			}
+			.result-card {
+				background: #fff;
+				border: 2px solid var(--ink);
+				border-radius: 8px;
+				padding: 32px 24px;
+				text-align: center;
+				margin-bottom: 24px;
+			}
+			.score-big {
+				font-size: 3rem;
+				font-weight: 800;
+				color: var(--accent);
+			}
+			.level-badge {
+				display: inline-block;
+				margin-top: 10px;
+				padding: 6px 18px;
+				border-radius: 20px;
+				font-weight: 700;
+				font-size: 1.1rem;
+			}
+			.level-beginner {
+				background: #fde2e1;
+				color: var(--bad);
+			}
+			.level-intermediate {
+				background: #fff3cd;
+				color: #8a6d1f;
+			}
+			.level-advanced {
+				background: #d8f3e1;
+				color: var(--ok);
+			}
+			.breakdown {
+				display: flex;
+				gap: 14px;
+				justify-content: center;
+				margin-top: 18px;
+				flex-wrap: wrap;
+			}
+			.breakdown div {
+				background: var(--paper);
+				border: 1px solid #d8d4c8;
+				border-radius: 6px;
+				padding: 10px 18px;
+				min-width: 120px;
+			}
+			.breakdown b {
+				font-size: 1.3rem;
+				display: block;
+			}
+
+			.review-item {
+				border: 1px solid #e3dfd2;
+				border-radius: 6px;
+				padding: 14px 16px;
+				margin-bottom: 10px;
+			}
+			.review-item.correct {
+				border-right: 4px solid var(--ok);
+			}
+			.review-item.wrong {
+				border-right: 4px solid var(--bad);
+			}
+			.review-item .ans-line {
+				font-size: 0.9rem;
+				margin-top: 6px;
+			}
+			.review-item .ans-line.right-ans {
+				color: var(--ok);
+			}
+			.review-item .ans-line.your-wrong {
+				color: var(--bad);
+			}
+			#toggleReview {
+				display: block;
+				margin: 0 auto 20px;
+				background: none;
+				border: 1px solid var(--ink);
+				padding: 9px 24px;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: 600;
+			}
+			#reviewWrap {
+				display: none;
+			}
+			.restart {
+				display: block;
+				margin: 24px auto 0;
+				background: var(--accent);
+				color: #fff;
+				border: none;
+				padding: 11px 28px;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: 700;
+			}
+			.unanswered-warning {
+				color: var(--bad);
+				text-align: center;
+				margin-top: 10px;
+				font-size: 0.9rem;
+				display: none;
+			}
+
+			#nameScreen {
+				max-width: 480px;
+				margin: 60px auto;
+				text-align: center;
+			}
+			#nameScreen h1 {
+				font-size: 1.5rem;
+			}
+			#nameScreen p {
+				color: var(--muted);
+				margin-bottom: 24px;
+			}
+			#nameInput {
+				width: 100%;
+				padding: 12px 14px;
+				font-size: 1rem;
+				border: 1px solid #d8d4c8;
+				border-radius: 5px;
+				margin-bottom: 14px;
+				font-family: inherit;
+				text-align: center;
+			}
+			#nameInput:focus {
+				outline: none;
+				border-color: var(--accent);
+			}
+			#startBtn {
+				background: var(--ink);
+				color: var(--paper);
+				border: none;
+				padding: 13px 36px;
+				font-size: 1rem;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: 700;
+				width: 100%;
+			}
+			#startBtn:hover {
+				background: var(--accent);
+			}
+			#nameError {
+				color: var(--bad);
+				font-size: 0.85rem;
+				margin-top: 8px;
+				display: none;
+			}
+
+			#blockedScreen {
+				display: none;
+				max-width: 480px;
+				margin: 60px auto;
+				text-align: center;
+			}
+			#blockedScreen .icon {
+				font-size: 2.6rem;
+				margin-bottom: 10px;
+			}
+			#blockedScreen h2 {
+				margin-bottom: 8px;
+			}
+			#blockedScreen p {
+				color: var(--muted);
+			}
+
+			#savingNote {
+				color: var(--muted);
+				font-size: 0.85rem;
+				text-align: center;
+				margin-top: 10px;
+				display: none;
+			}
+			#saveError {
+				color: var(--bad);
+				font-size: 0.85rem;
+				text-align: center;
+				margin-top: 10px;
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<div id="nameScreen">
+				<h1>Web Test <span class="tag">HTML & CSS</span></h1>
+				<p>اكتب اسمك عشان نبدأ. الاختبار ده بيُعمل مرة واحدة بس لكل شخص.</p>
+				<input type="text" id="nameInput" placeholder="اكتب اسمك هنا" />
+				<button id="startBtn">ابدأ الاختبار</button>
+				<div id="nameError">من فضلك اكتب اسمك الأول</div>
+			</div>
+
+			<div id="blockedScreen">
+				<div class="icon">🚫</div>
+				<h2>الاسم ده عمل الاختبار قبل كذا</h2>
+				<p>
+					الاختبار ده مرة واحدة بس لكل شخص. لو فاكر إن ده غلط، تواصل مع المسؤول
+					عن الاختبار.
+				</p>
+			</div>
+
+			<div id="quizScreen" style="display: none">
+				<header>
+					<h1>Web Test <span class="tag">HTML & CSS</span></h1>
+					<p class="sub">Choose the correct answer</p>
+				</header>
+
+				<div class="progress-bar">
+					<div class="progress-track">
+						<div class="progress-fill" id="progressFill"></div>
+					</div>
+					<div class="progress-text" id="progressText">
+						0 من 50 تم الإجابة عليه
+					</div>
+				</div>
+
+				<div id="questionsContainer"></div>
+
+				<div class="submit-bar">
+					<button id="submitBtn">عرض النتيجة وحفظها</button>
+					<div class="unanswered-warning" id="warnMsg">
+						في أسئلة لسه من غير إجابة — كمّل الإجابة الأول 🙂
+					</div>
+					<div id="savingNote">بنحفظ نتيجتك...</div>
+					<div id="saveError">
+						حصلت مشكلة في حفظ النتيجة على السيرفر، بس نتيجتك ظاهرة تحت. جرب تاخد
+						سكرين شوت وتبعتها.
+					</div>
+				</div>
+			</div>
+
+			<div id="resultScreen">
+				<div class="result-card">
+					<div class="score-big" id="scoreBig">0/50</div>
+					<div id="levelBadge" class="level-badge">—</div>
+					<div class="breakdown">
+						<div>HTML<b id="htmlScore">0/30</b></div>
+						<div>CSS<b id="cssScore">0/20</b></div>
+					</div>
+				</div>
+				<button id="toggleReview">عرض الإجابات الصحيحة والمراجعة</button>
+				<div id="reviewWrap"></div>
+			</div>
+		</div>
+
+		<script>
+			// رابط Web App بتاع Google Apps Script اللي بيحفظ النتائج
+			const API_URL =
+				"https://script.google.com/macros/s/AKfycbzSf03tkCnqmnRh0jJn5yEPsSd6fannpk4ZCiSRrraR8KqJ7UQOY4M29Vg6pBt0Tqzo/exec";
+
+			let userName = "";
+
+			const questions = [
+				// ===== HTML (1-30) =====
+				{
+					cat: "html",
+					q: "إيه هو الاختصار اللي يعبر عن HTML",
+					opts: [
+						"Hyper Text Markup Language",
+						"Home Tool Markup Language",
+						"Hyperlinks Text Mark Language",
+						"Hyper Transfer Markup Language",
+					],
+					a: 0,
+				},
+				{
+					cat: "html",
+					q: "أي عنصر بيستخدم لإضافة صورة في الصفحة؟",
+					opts: ["<image>", "<img>", "<src>", "<picture>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "الامر الصحيح لإنشاء رابط هو:",
+					opts: ["<link>", "<a>", "<href>", "<url>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "اي خاصية تُستخدم لتحديد رابط الصفحة في امر <a>",
+					opts: ["src", "href", "link", "target"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر يُستخدم لأكبر عنوان في الصفحة؟",
+					opts: ["<h6>", "<head>", "<h1>", "<title>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "امر <br> يستخدم لـ:",
+					opts: ["فاصل أفقي", "سطر جديد", "فقرة جديدة", "تعليق"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "الامر الصحيح لإنشاء فقرة هو:",
+					opts: ["<para>", "<p>", "<text>", "<pg>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر يستخدم لإنشاء قائمة غير مرتبة؟",
+					opts: ["<ol>", "<ul>", "<li>", "<list>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "داخل <ul> أو <ol>، كل عنصر بالقائمة يكتب داخل امر:",
+					opts: ["<item>", "<li>", "<list>", "<el>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي خاصية تُستخدم لإضافة نص بديل للصورة؟",
+					opts: ["title", "alt", "src", "caption"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر يُستخدم لإنشاء جدول؟",
+					opts: ["<table>", "<grid>", "<tab>", "<tr>"],
+					a: 0,
+				},
+				{
+					cat: "html",
+					q: "داخل الجدول، الصف يُكتب بامر:",
+					opts: ["<td>", "<th>", "<tr>", "<row>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "داخل الجدول، الخلية العادية تُكتب بامر:",
+					opts: ["<cell>", "<td>", "<th>", "<col>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "امر <th> يُستخدم لـ:",
+					opts: ["خلية عادية", "عنوان خلية/رأس الجدول", "صف كامل", "جدول فرعي"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "العنصر الأساسي اللي يحتوي محتوى الصفحة الظاهر للمستخدم:",
+					opts: ["<head>", "<body>", "<html>", "<meta>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "امر <head> يحتوي على:",
+					opts: [
+						"محتوى الصفحة الظاهر",
+						"بيانات وصفية وروابط ولا يظهر للمستخدم",
+						"الصور فقط",
+						"الجداول فقط",
+					],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "لإضافة فيديو في صفحة HTML نستخدم امر:",
+					opts: ["<media>", "<video>", "<film>", "<movie>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر مخصص لإنشاء نموذج (form)؟",
+					opts: ["<input>", "<form>", "<field>", "<data>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "لإنشاء حقل إدخال نص داخل النموذج نستخدم:",
+					opts: ["<textfield>", '<input type="text">', "<text>", "<field>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: 'امر <button> يُستخدم بدون النوع type="submit" يكون نوعه الافتراضي:',
+					opts: ["submit", "reset", "button", "link"],
+					a: 0,
+				},
+				{
+					cat: "html",
+					q: "أي امر يستخدم لتجميع عناصر بدون معنى دلالي خاص (block-level)؟",
+					opts: ["<span>", "<div>", "<section>", "<group>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر يستخدم لتجميع عناصر inline بدون معنى دلالي خاص؟",
+					opts: ["<div>", "<p>", "<span>", "<row>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "في HTML5، أي امر semantic يُستخدم لمحتوى رئيسي مستقل بذاته (مثل مقال)؟",
+					opts: ["<section>", "<article>", "<aside>", "<main>"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر semantic يُستخدم للترويسة العلوية للصفحة؟",
+					opts: ["<top>", "<header>", "<head>", "<nav>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "أي امر semantic مخصص لقائمة التنقل؟",
+					opts: ["<menu>", "<navbar>", "<nav>", "<links>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "أي امر semantic يُستخدم للتذييل (footer) في أسفل الصفحة؟",
+					opts: ["<bottom>", "<end>", "<footer>", "<foot>"],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: 'الخاصية "id" في عنصر HTML بتكون:',
+					opts: [
+						"متكررة لعناصر كتيرة",
+						"فريدة لعنصر واحد فقط في الصفحة",
+						"اختصار للclass",
+						"تتحكم في اللون",
+					],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: "أي امر يستخدم لإضافة تعليق (comment) في كود HTML؟",
+					opts: ["// تعليق", "<!-- تعليق -->", "/* تعليق */", "# تعليق"],
+					a: 1,
+				},
+				{
+					cat: "html",
+					q: 'امر <meta charset="UTF-8"> يُستخدم لتحديد:',
+					opts: [
+						"لغة الصفحة",
+						"نوع الخط",
+						"ترميز الأحرف في الصفحة",
+						"عنوان الصفحة",
+					],
+					a: 2,
+				},
+				{
+					cat: "html",
+					q: "أي امر يحدد العنوان الذي يظهر في تبويب المتصفح؟",
+					opts: ["<header>", "<h1>", "<title>", "<head>"],
+					a: 2,
+				},
+
+				// ===== CSS (31-50) =====
+				{
+					cat: "css",
+					q: "إيه هو الاختصار اللي يعبر عن CSS",
+					opts: [
+						"Cascading Style Sheets",
+						"Computer Style Sheets",
+						"Creative Style System",
+						"Colorful Style Sheets",
+					],
+					a: 0,
+				},
+				{
+					cat: "css",
+					q: "أين الطريقة الصحيحة لربط ملف CSS خارجي بصفحة HTML",
+					opts: [
+						'<style src="style.css">',
+						"<css>style.css</css>",
+						'<link rel="stylesheet" href="style.css">',
+						'<script src="style.css">',
+					],
+					a: 2,
+				},
+				{
+					cat: "css",
+					q: "لتغيير لون النص نستخدم خاصية:",
+					opts: ["text-color", "font-color", "color", "background-color"],
+					a: 2,
+				},
+				{
+					cat: "css",
+					q: "لتغيير لون الخلفية نستخدم خاصية:",
+					opts: ["color", "background-color", "bg-color", "fill"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لتحديد المسافة الداخلية بين حد العنصر ومحتواه نستخدم:",
+					opts: ["margin", "padding", "spacing", "border"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لتحديد المسافة الخارجية بين العنصر والعناصر المحيطة به نستخدم:",
+					opts: ["padding", "margin", "gap", "border"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لاختيار عنصر عن طريق class نستخدم في CSS:",
+					opts: ["#name", ".name", "*name", "name{}"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لاختيار عنصر عن طريق id نستخدم في CSS:",
+					opts: [".name", "#name", "*name", "@name"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "القيمة الافتراضية لخاصية display في عنصر <div> هي:",
+					opts: ["inline", "block", "flex", "none"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "القيمة الافتراضية لخاصية display في عنصر <span> هي:",
+					opts: ["block", "inline", "grid", "inline-block"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لإخفاء عنصر تماماً من الصفحة (يأخذ مساحة صفر) نستخدم:",
+					opts: [
+						"visibility: hidden;",
+						"display: none;",
+						"opacity: 0;",
+						"color: transparent;",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "خاصية visibility: hidden تختلف عن display:none في إن:",
+					opts: [
+						"العنصر بيتشال من الصفحة نهائي",
+						"العنصر بيختفي لكن لسه ياخد مكانه في التخطيط",
+						"مفيش فرق بينهم",
+						"بتشيل النص فقط",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لتحديد عرض العنصر نستخدم خاصية:",
+					opts: ["size", "width", "length", "scale"],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "في Flexbox، أي خاصية تحدد اتجاه ترتيب العناصر (صف أو عمود)؟",
+					opts: [
+						"flex-wrap",
+						"justify-content",
+						"flex-direction",
+						"align-items",
+					],
+					a: 2,
+				},
+				{
+					cat: "css",
+					q: "في Flexbox، خاصية justify-content تتحكم في:",
+					opts: [
+						"المحاذاة الرأسية للعناصر",
+						"المحاذاة الأفقية (على المحور الرئيسي) للعناصر",
+						"حجم العناصر",
+						"لون الخلفية",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "لجعل عنصر container يستخدم Flexbox نكتب:",
+					opts: [
+						"display: flexbox;",
+						"display: flex;",
+						"position: flex;",
+						"flex: true;",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "خاصية font-weight: bold; تستخدم لـ:",
+					opts: [
+						"تكبير حجم الخط",
+						"جعل الخط عريض (سميك)",
+						"تغيير نوع الخط",
+						"تغيير لون الخط",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "خاصية text-align: center; تستخدم لـ:",
+					opts: [
+						"توسيط العنصر نفسه أفقياً في الصفحة",
+						"توسيط النص داخل العنصر",
+						"توسيط العنصر رأسياً",
+						"محاذاة الصورة",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "ترتيب الـ Box Model من الداخل للخارج هو:",
+					opts: [
+						"Border, Padding, Content, Margin",
+						"Content, Padding, Border, Margin",
+						"Margin, Border, Padding, Content",
+						"Content, Margin, Padding, Border",
+					],
+					a: 1,
+				},
+				{
+					cat: "css",
+					q: "في ترتيب أولوية الـ Selectors (Specificity)، الأعلى أولوية من بين الآتي:",
+					opts: [
+						"Class selector (.name)",
+						"Element selector (div)",
+						"ID selector (#name)",
+						"Universal selector (*)",
+					],
+					a: 2,
+				},
+			];
+
+			let answers = new Array(questions.length).fill(null);
+
+			document.getElementById("startBtn").addEventListener("click", () => {
+				const val = document.getElementById("nameInput").value.trim();
+				if (!val) {
+					document.getElementById("nameError").style.display = "block";
+					return;
+				}
+				userName = val;
+				document.getElementById("nameScreen").style.display = "none";
+				document.getElementById("quizScreen").style.display = "block";
+				renderQuestions();
+				updateProgress();
+			});
+
+			document.getElementById("nameInput").addEventListener("keydown", (e) => {
+				if (e.key === "Enter") document.getElementById("startBtn").click();
+			});
+
+			function escapeHtml(str) {
+				return str
+					.replace(/&/g, "&amp;")
+					.replace(/</g, "&lt;")
+					.replace(/>/g, "&gt;")
+					.replace(/"/g, "&quot;");
+			}
+
+			function renderQuestions() {
+				const container = document.getElementById("questionsContainer");
+				container.innerHTML = questions
+					.map((item, idx) => {
+						const catClass = item.cat === "html" ? "html-q" : "css-q";
+						const catLabel = item.cat === "html" ? "HTML" : "CSS";
+						const optsHtml = item.opts
+							.map(
+								(opt, oi) => `
+      <label class="opt" data-q="${idx}" data-o="${oi}">
+        <input type="radio" name="q${idx}" value="${oi}">
+        <span>${escapeHtml(opt)}</span>
+      </label>`,
+							)
+							.join("");
+						return `
+    <div class="q-card ${catClass}">
+      <div class="q-num">سؤال ${idx + 1} من ${questions.length} • ${catLabel}</div>
+      <div class="q-text">${escapeHtml(item.q)}</div>
+      <div class="options">${optsHtml}</div>
+    </div>`;
+					})
+					.join("");
+
+				container.querySelectorAll(".opt").forEach((label) => {
+					label.addEventListener("click", () => {
+						const qIdx = parseInt(label.dataset.q);
+						const oIdx = parseInt(label.dataset.o);
+						answers[qIdx] = oIdx;
+						document
+							.querySelectorAll(`.opt[data-q="${qIdx}"]`)
+							.forEach((l) => l.classList.remove("selected"));
+						label.classList.add("selected");
+						updateProgress();
+					});
+				});
+			}
+
+			function updateProgress() {
+				const answered = answers.filter((a) => a !== null).length;
+				document.getElementById("progressFill").style.width =
+					(answered / questions.length) * 100 + "%";
+				document.getElementById("progressText").textContent =
+					`${answered} من ${questions.length} تم الإجابة عليه`;
+			}
+
+			document.getElementById("submitBtn").addEventListener("click", () => {
+				const answered = answers.filter((a) => a !== null).length;
+				if (answered < questions.length) {
+					document.getElementById("warnMsg").style.display = "block";
+					const firstUnanswered = answers.findIndex((a) => a === null);
+					document
+						.querySelectorAll(".q-card")
+						[
+							firstUnanswered
+						].scrollIntoView({ behavior: "smooth", block: "center" });
+					return;
+				}
+				document.getElementById("warnMsg").style.display = "none";
+				submitAndSave();
+			});
+
+			function buildScoreData() {
+				let correct = 0,
+					htmlCorrect = 0,
+					cssCorrect = 0;
+				const details = questions.map((item, idx) => ({
+					q: item.q,
+					yourAnswer: answers[idx] !== null ? item.opts[answers[idx]] : null,
+					correctAnswer: item.opts[item.a],
+					isCorrect: answers[idx] === item.a,
+				}));
+				questions.forEach((item, idx) => {
+					if (answers[idx] === item.a) {
+						correct++;
+						if (item.cat === "html") htmlCorrect++;
+						else cssCorrect++;
+					}
+				});
+				return {
+					name: userName,
+					score: correct,
+					total: questions.length,
+					htmlScore: htmlCorrect,
+					cssScore: cssCorrect,
+					details: details,
+				};
+			}
+
+			function submitAndSave() {
+				const submitBtn = document.getElementById("submitBtn");
+				submitBtn.disabled = true;
+				document.getElementById("savingNote").style.display = "block";
+				document.getElementById("saveError").style.display = "none";
+
+				const payload = buildScoreData();
+
+				fetch(API_URL, {
+					method: "POST",
+					headers: { "Content-Type": "text/plain;charset=utf-8" },
+					body: JSON.stringify(payload),
+				})
+					.then((res) => res.json())
+					.then((data) => {
+						document.getElementById("savingNote").style.display = "none";
+						if (data.status === "duplicate") {
+							document.getElementById("quizScreen").style.display = "none";
+							document.getElementById("blockedScreen").style.display = "block";
+							window.scrollTo({ top: 0, behavior: "smooth" });
+							return;
+						}
+						showResult(payload);
+					})
+					.catch(() => {
+						document.getElementById("savingNote").style.display = "none";
+						document.getElementById("saveError").style.display = "block";
+						showResult(payload);
+					})
+					.finally(() => {
+						submitBtn.disabled = false;
+					});
+			}
+
+			function showResult(payload) {
+				document.getElementById("scoreBig").textContent =
+					`${payload.score}/${payload.total}`;
+				document.getElementById("htmlScore").textContent =
+					`${payload.htmlScore}/30`;
+				document.getElementById("cssScore").textContent =
+					`${payload.cssScore}/20`;
+
+				const pct = (payload.score / payload.total) * 100;
+				const badge = document.getElementById("levelBadge");
+				if (pct < 50) {
+					badge.textContent = "المستوى: مبتدئ";
+					badge.className = "level-badge level-beginner";
+				} else if (pct < 80) {
+					badge.textContent = "المستوى: متوسط";
+					badge.className = "level-badge level-intermediate";
+				} else {
+					badge.textContent = "المستوى: متقدم";
+					badge.className = "level-badge level-advanced";
+				}
+
+				const reviewWrap = document.getElementById("reviewWrap");
+				reviewWrap.innerHTML = payload.details
+					.map((d, idx) => {
+						return `
+    <div class="review-item ${d.isCorrect ? "correct" : "wrong"}">
+      <div class="q-num">سؤال ${idx + 1} • ${questions[idx].cat === "html" ? "HTML" : "CSS"}</div>
+      <div class="q-text">${escapeHtml(d.q)}</div>
+      ${
+				d.isCorrect ?
+					`<div class="ans-line right-ans">✓ إجابتك صحيحة: ${escapeHtml(d.correctAnswer)}</div>`
+				:	`<div class="ans-line your-wrong">✗ إجابتك: ${escapeHtml(d.yourAnswer)}</div><div class="ans-line right-ans">✓ الإجابة الصحيحة: ${escapeHtml(d.correctAnswer)}</div>`
+			}
+    </div>`;
+					})
+					.join("");
+
+				document.getElementById("quizScreen").style.display = "none";
+				document.getElementById("resultScreen").style.display = "block";
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			}
+
+			document.getElementById("toggleReview").addEventListener("click", (e) => {
+				const wrap = document.getElementById("reviewWrap");
+				const showing = wrap.style.display === "block";
+				wrap.style.display = showing ? "none" : "block";
+				e.target.textContent =
+					showing ? "عرض الإجابات الصحيحة والمراجعة" : "إخفاء المراجعة";
+			});
+		</script>
+	</body>
+</html>
